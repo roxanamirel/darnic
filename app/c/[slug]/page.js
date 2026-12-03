@@ -20,8 +20,7 @@ export default async function PublicCampaignPage({ params }) {
   if (!campaign) notFound();
 
   const { needs_covered: done, needs_total: total } = campaign;
-  // Mock until campaigns get a theme column: Christmas titles get the Christmas look.
-  const theme = /crăciun|craciun|christmas/i.test(campaign.title) ? "christmas" : undefined;
+  const theme = campaign.theme === "plain" ? undefined : campaign.theme;
 
   return (
     <div className="grid gap-10 pt-12" data-campaign-theme={theme}>

@@ -9,6 +9,7 @@ import { notifyAdmin } from "@/lib/email";
 import { getT } from "@/lib/i18n";
 import { requireUser, userDb } from "@/lib/supabase";
 import { stripDiacritics } from "@/lib/text";
+import { THEMES } from "@/lib/themes";
 
 const read = (formData, names) =>
   Object.fromEntries(names.map((name) => [name, formData.get(name)?.toString().trim() || null]));
@@ -18,6 +19,12 @@ function isValidCif(cif) {
   if (!/^\d{2,10}$/.test(cif)) return false;
   const sum = [...cif.slice(0, -1).padStart(9, "0")].reduce((acc, d, i) => acc + d * "753217532"[i], 0);
   return ((sum * 10) % 11) % 10 === Number(cif.at(-1));
+}
+
+function readCampaign(formData) {
+  const campaign = read(formData, ["title", "description", "shipping_address", "theme"]);
+  if (!THEMES.includes(campaign.theme)) campaign.theme = "plain";
+  return campaign;
 }
 
 const slugify = (text) =>
@@ -74,7 +81,7 @@ export async function saveOrganization(formData) {
 
 export async function createCampaign(formData) {
   const { db } = await requireUser();
-  const campaign = read(formData, ["title", "description", "shipping_address"]);
+  const campaign = readCampaign(formData);
   campaign.slug = `${slugify(campaign.title)}-${Math.random().toString(36).slice(2, 6)}`;
 
   const { data, error } = await db.from("campaigns").insert(campaign).select("id").single();
@@ -86,7 +93,7 @@ export async function updateCampaign(id, formData) {
   const { db } = await requireUser();
   const { error } = await db
     .from("campaigns")
-    .update(read(formData, ["title", "description", "shipping_address"]))
+    .update(readCampaign(formData))
     .eq("id", id);
   return finish(error);
 }

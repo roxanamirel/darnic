@@ -233,40 +233,56 @@ summary {
   }
 }
 
-/* Christmas campaign theme: a pine banner with lights and snow, candy-cane cards. Decorations are pseudo-elements, so screen readers skip them. */
-body:has([data-campaign-theme="christmas"]) {
+/* Campaign themes: each theme sets these variables; the shared rules below draw the banner, card stripe and heading icon. Decorations are pseudo-elements, so screen readers skip them. */
+[data-campaign-theme] > header {
+  --ink: var(--banner-ink);
+  --muted: var(--banner-muted);
+  --line: var(--banner-line);
+  --brand: var(--banner-accent);
+  @apply relative max-w-none overflow-hidden rounded-3xl px-6 pt-14 pb-10 text-ink sm:px-12;
+  background: var(--banner-bg);
+}
+[data-campaign-theme] > header::before {
+  content: "";
+  @apply absolute inset-x-0 top-0;
+  height: var(--banner-top-height, 1.75rem);
+  background: var(--banner-top);
+}
+[data-campaign-theme] > header::after {
+  content: "";
+  @apply pointer-events-none absolute inset-0;
+  background: var(--banner-overlay, none);
+}
+[data-campaign-theme] .progress > span {
+  background: var(--progress);
+}
+[data-campaign-theme] .card {
+  @apply relative overflow-hidden pt-8;
+}
+[data-campaign-theme] .card::before {
+  content: "";
+  @apply absolute inset-x-0 top-0 h-2;
+  background: var(--stripe);
+}
+[data-campaign-theme] .card h2::before {
+  content: var(--icon) / "";
+  color: var(--icon-color);
+}
+
+/* Snow themes: snow falls in the banner and across the whole page. */
+body:has([data-campaign-theme="christmas"], [data-campaign-theme="winter"]) {
   background-image: radial-gradient(var(--line) 1.2px, transparent 1.6px);
   background-size: 28px 28px;
 }
-[data-campaign-theme="christmas"] > header {
-  --ink: #fbf4e6;
-  --muted: #d3e3d8;
-  --line: rgb(255 255 255 / 0.2);
-  --brand: #f2c14e;
-  @apply relative max-w-none overflow-hidden rounded-3xl px-6 pt-14 pb-10 text-ink sm:px-12;
-  background: radial-gradient(circle at 85% 15%, rgb(242 193 78 / 0.28), transparent 45%), #173f2c;
-}
-[data-campaign-theme="christmas"] > header::before {
-  content: "";
-  @apply absolute inset-x-0 top-0 h-7;
-  background:
-    radial-gradient(circle at 12px 16px, #ff7a66 5px, transparent 6px),
-    radial-gradient(circle at 36px 20px, #f2c14e 5px, transparent 6px),
-    radial-gradient(circle at 60px 16px, #8fe0ae 5px, transparent 6px),
-    radial-gradient(circle at 84px 20px, #a9cbff 5px, transparent 6px),
-    linear-gradient(transparent 9px, rgb(255 255 255 / 0.25) 9px 10px, transparent 10px);
-  background-size: 96px 28px;
-  animation: twinkle 1.6s steps(2) infinite;
-}
-[data-campaign-theme="christmas"] > header::after {
-  content: "";
-  @apply pointer-events-none absolute inset-0;
-  background:
+:is([data-campaign-theme="christmas"], [data-campaign-theme="winter"]) {
+  --banner-overlay:
     radial-gradient(circle, rgb(255 255 255 / 0.8) 1.5px, transparent 2px) 0 0 / 90px 90px,
     radial-gradient(circle, rgb(255 255 255 / 0.5) 1px, transparent 1.5px) 40px 30px / 60px 60px;
+}
+:is([data-campaign-theme="christmas"], [data-campaign-theme="winter"]) > header::after {
   animation: snow 12s linear infinite;
 }
-[data-campaign-theme="christmas"]::before {
+:is([data-campaign-theme="christmas"], [data-campaign-theme="winter"])::before {
   content: "";
   @apply pointer-events-none fixed inset-0 z-50;
   background:
@@ -275,21 +291,84 @@ body:has([data-campaign-theme="christmas"]) {
     radial-gradient(circle, var(--snow) 3px, transparent 3.5px) 100px 20px / 230px 230px;
   animation: snow-page 14s linear infinite;
 }
-[data-campaign-theme="christmas"] .progress > span {
-  background: repeating-linear-gradient(-45deg, #f2c14e 0 8px, #e0a630 8px 16px);
+
+/* Christmas campaign theme: a pine banner with lights and snow, candy-cane cards. */
+[data-campaign-theme="christmas"] {
+  --banner-bg: radial-gradient(circle at 85% 15%, rgb(242 193 78 / 0.28), transparent 45%), #173f2c;
+  --banner-ink: #fbf4e6;
+  --banner-muted: #d3e3d8;
+  --banner-line: rgb(255 255 255 / 0.2);
+  --banner-accent: #f2c14e;
+  --banner-top:
+    radial-gradient(circle at 12px 16px, #ff7a66 5px, transparent 6px),
+    radial-gradient(circle at 36px 20px, #f2c14e 5px, transparent 6px),
+    radial-gradient(circle at 60px 16px, #8fe0ae 5px, transparent 6px),
+    radial-gradient(circle at 84px 20px, #a9cbff 5px, transparent 6px),
+    linear-gradient(transparent 9px, rgb(255 255 255 / 0.25) 9px 10px, transparent 10px) 0 0 / 96px 28px;
+  --progress: repeating-linear-gradient(-45deg, #f2c14e 0 8px, #e0a630 8px 16px);
+  --stripe: repeating-linear-gradient(-45deg, var(--brand) 0 10px, var(--surface) 10px 20px);
+  --icon: "❄ ";
+  --icon-color: var(--open-ink);
 }
-[data-campaign-theme="christmas"] .card {
-  @apply relative overflow-hidden pt-8;
+[data-campaign-theme="christmas"] > header::before {
+  background-size: 96px 28px;
+  animation: twinkle 1.6s steps(2) infinite;
 }
-[data-campaign-theme="christmas"] .card::before {
-  content: "";
-  @apply absolute inset-x-0 top-0 h-2;
-  background: repeating-linear-gradient(-45deg, var(--brand) 0 10px, var(--surface) 10px 20px);
+
+/* Winter: a night-blue banner with icicles and snow. */
+[data-campaign-theme="winter"] {
+  --banner-bg: radial-gradient(circle at 80% 10%, rgb(255 255 255 / 0.22), transparent 45%), linear-gradient(160deg, #1f3b5c, #2c5d86);
+  --banner-ink: #f2f7fb;
+  --banner-muted: #c7d8e6;
+  --banner-line: rgb(255 255 255 / 0.2);
+  --banner-accent: #9fd3f5;
+  --banner-top: conic-gradient(from -30deg at 50% 100%, rgb(225 240 250 / 0.85) 60deg, transparent 0) 0 0 / 18px 14px repeat-x;
+  --progress: linear-gradient(90deg, #5b9bd5, #9fd3f5);
+  --stripe: repeating-linear-gradient(-45deg, #9fd3f5 0 10px, var(--surface) 10px 20px);
+  --icon: "❄ ";
+  --icon-color: #5b9bd5;
 }
-[data-campaign-theme="christmas"] .card h2::before {
-  content: "❄ " / "";
-  color: var(--open-ink);
+
+/* Easter: a pastel spring banner with painted eggs. */
+[data-campaign-theme="easter"] {
+  --banner-bg: linear-gradient(135deg, #fdf1c7, #f9d9e3 60%, #d9ecd6);
+  --banner-ink: #3b2a1e;
+  --banner-muted: #6b5646;
+  --banner-line: rgb(59 42 30 / 0.15);
+  --banner-accent: #b8396b;
+  --banner-top:
+    radial-gradient(7px 9px at 14px 16px, #e57aa0 95%, transparent),
+    radial-gradient(7px 9px at 38px 16px, #f2c14e 95%, transparent),
+    radial-gradient(7px 9px at 62px 16px, #7cc4a4 95%, transparent),
+    radial-gradient(7px 9px at 86px 16px, #8fb5f0 95%, transparent) 0 0 / 96px 28px;
+  --banner-overlay: radial-gradient(circle, rgb(255 255 255 / 0.6) 2px, transparent 2.5px) 0 0 / 70px 70px;
+  --progress: linear-gradient(90deg, #e57aa0, #f2c14e, #7cc4a4);
+  --stripe: repeating-linear-gradient(90deg, #f7c6d6 0 20px, #fbe7a1 20px 40px, #c9e8d0 40px 60px);
+  --icon: "✿ ";
+  --icon-color: #c0487a;
 }
+[data-campaign-theme="easter"] > header::before {
+  background-size: 96px 28px;
+}
+
+/* Back to school: a chalkboard banner with a crayon band and a faint notebook grid. */
+[data-campaign-theme="school"] {
+  --banner-bg: radial-gradient(circle at 85% 15%, rgb(255 255 255 / 0.08), transparent 45%), #263544;
+  --banner-ink: #f4f1e8;
+  --banner-muted: #c9d2d9;
+  --banner-line: rgb(255 255 255 / 0.2);
+  --banner-accent: #f2c14e;
+  --banner-top-height: 0.5rem;
+  --banner-top: linear-gradient(90deg, #e2574c 0 20%, #f2c14e 20% 40%, #6cc28f 40% 60%, #5b9bd5 60% 80%, #a77bd0 80%);
+  --banner-overlay:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 28px 28px;
+  --progress: #f2c14e;
+  --stripe: linear-gradient(90deg, #e2574c 0 20%, #f2c14e 20% 40%, #6cc28f 40% 60%, #5b9bd5 60% 80%, #a77bd0 80%);
+  --icon: "✎ ";
+  --icon-color: #5b9bd5;
+}
+
 @keyframes twinkle {
   50% { filter: brightness(1.35) saturate(1.2); }
 }
