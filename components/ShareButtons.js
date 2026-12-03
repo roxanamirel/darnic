@@ -10,6 +10,12 @@ export default function ShareButtons({ url, title, t }) {
     () => typeof navigator.share === "function",
     () => false,
   );
+  // Messenger's web send dialog needs a Facebook app id; the app link works without one but only on phones.
+  const isPhone = useSyncExternalStore(
+    () => () => {},
+    () => matchMedia("(pointer: coarse)").matches,
+    () => false,
+  );
   const text = `${title} ${url}`;
 
   return (
@@ -30,6 +36,11 @@ export default function ShareButtons({ url, title, t }) {
       >
         Facebook
       </a>
+      {isPhone && (
+        <a href={`fb-messenger://share/?link=${encodeURIComponent(url)}`} className="btn-ghost">
+          Messenger
+        </a>
+      )}
       <CopyButton text={url} label={t.copyLink} doneLabel={t.copied} />
     </div>
   );
