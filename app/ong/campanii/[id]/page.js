@@ -31,6 +31,7 @@ export default async function CampaignPage({ params }) {
     .eq("id", id)
     .order("created_at", { referencedTable: "beneficiaries" })
     .order("created_at", { referencedTable: "beneficiaries.needs" })
+    .order("id", { referencedTable: "beneficiaries.needs" })
     .maybeSingle();
   if (!campaign) notFound();
 
@@ -120,7 +121,7 @@ export default async function CampaignPage({ params }) {
                   <>
                     <input type="checkbox" id={`edit-${n.id}`} className="peer hidden" />
                     <div className="hidden w-full peer-checked:block">
-                      <Form action={updateNeed.bind(null, n.id)} className="grid gap-2 sm:grid-cols-6">
+                      <Form action={updateNeed.bind(null, n.id)} closes={`edit-${n.id}`} className="grid gap-2 sm:grid-cols-6">
                         <NeedFields t={t} need={n} />
                         <button className="btn-ghost justify-center">{t.dashboard.save}</button>
                       </Form>
