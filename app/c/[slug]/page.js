@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { takeNeed } from "@/app/actions";
 import Form from "@/components/Form";
 import Progress from "@/components/Progress";
-import { getPublicCampaign } from "@/lib/campaigns";
+import { getOwnCampaign, getPublicCampaign } from "@/lib/campaigns";
 import { getT, needLabel } from "@/lib/i18n";
 
 export async function generateMetadata({ params }) {
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
 
 export default async function PublicCampaignPage({ params }) {
   const [{ slug }, t] = await Promise.all([params, getT()]);
-  const campaign = await getPublicCampaign(slug);
+  const campaign = (await getPublicCampaign(slug)) ?? (await getOwnCampaign(slug));
   if (!campaign) notFound();
 
   const { needs_covered: done, needs_total: total } = campaign;
@@ -23,6 +23,7 @@ export default async function PublicCampaignPage({ params }) {
 
   return (
     <div className="grid gap-10 pt-12" data-campaign-theme={theme}>
+      {campaign.preview && <p className="card border-brand bg-brand-soft/40 text-sm">{t.public.preview}</p>}
       <header className="grid max-w-3xl gap-5">
         <p className="reveal text-sm font-medium text-muted">
           {t.public.by} {campaign.org_name} · {campaign.org_city}
@@ -67,9 +68,11 @@ export default async function PublicCampaignPage({ params }) {
                         <p>
                           {t.public.shipTo}: <strong>{campaign.shipping_address}</strong>
                         </p>
-                        <Form action={takeNeed.bind(null, n.id)}>
-                          <button className="btn justify-self-start">{t.public.take}</button>
-                        </Form>
+                        {!campaign.preview && (
+                          <Form action={takeNeed.bind(null, n.id)}>
+                            <button className="btn justify-self-start">{t.public.take}</button>
+                          </Form>
+                        )}
                       </div>
                     </details>
                   </li>

@@ -96,6 +96,7 @@ const en = {
     shipTo: "Ship the package to",
     help: "I can help",
     take: "Take this need",
+    preview: "Preview: only you can see this page. It goes public once the campaign is published and the organisation is verified.",
   },
   take: {
     title: "Thank you!",

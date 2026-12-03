@@ -96,6 +96,7 @@ const ro = {
     shipTo: "Trimite coletul la",
     help: "Pot ajuta",
     take: "Preiau această nevoie",
+    preview: "Previzualizare: doar tu vezi această pagină. Devine publică după ce campania e publicată și organizația e verificată.",
   },
   take: {
     title: "Mulțumim!",
