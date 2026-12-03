@@ -4,6 +4,7 @@ import {
   addBeneficiary,
   addNeed,
   deleteBeneficiary,
+  deleteCampaign,
   deleteNeed,
   markReceived,
   releaseNeed,
@@ -13,6 +14,7 @@ import {
 import CampaignFields from "@/components/CampaignFields";
 import Form from "@/components/Form";
 import Progress from "@/components/Progress";
+import ShareButtons from "@/components/ShareButtons";
 import { getT, needLabel } from "@/lib/i18n";
 import { countCovered } from "@/lib/needs";
 import { requireUser } from "@/lib/supabase";
@@ -66,6 +68,10 @@ export default async function CampaignPage({ params }) {
           <button className="btn justify-self-start">{t.dashboard.save}</button>
         </Form>
       </details>
+
+      {campaign.status === "published" && (
+        <ShareButtons url={`${process.env.NEXT_PUBLIC_SITE_URL}/c/${campaign.slug}`} title={campaign.title} t={t.public} />
+      )}
 
       <h2 className="text-2xl font-semibold">{t.dashboard.beneficiaries}</h2>
       {campaign.beneficiaries.map((b) => (
@@ -141,6 +147,14 @@ export default async function CampaignPage({ params }) {
         </label>
         <button className="btn justify-self-start">{t.dashboard.addBeneficiary}</button>
       </Form>
+
+      <details className="card">
+        <summary className="cursor-pointer text-sm text-muted hover:text-brand">{t.dashboard.deleteCampaign}</summary>
+        <form action={deleteCampaign.bind(null, campaign.id)} className="mt-3 grid gap-3 text-sm">
+          <p>{t.dashboard.deleteWarning}</p>
+          <button className="btn justify-self-start">{t.dashboard.deleteConfirm}</button>
+        </form>
+      </details>
     </section>
   );
 }

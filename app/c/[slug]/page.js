@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { takeNeed } from "@/app/actions";
 import Form from "@/components/Form";
 import Progress from "@/components/Progress";
+import ShareButtons from "@/components/ShareButtons";
 import { getOwnCampaign, getPublicCampaign } from "@/lib/campaigns";
 import { getT, needLabel } from "@/lib/i18n";
 
@@ -39,6 +40,11 @@ export default async function PublicCampaignPage({ params }) {
         <div className="reveal max-w-md" style={{ "--i": 3 }}>
           <Progress done={done} total={total} label={t.progress(done, total)} />
         </div>
+        {!campaign.preview && (
+          <div className="reveal" style={{ "--i": 4 }}>
+            <ShareButtons url={`${process.env.NEXT_PUBLIC_SITE_URL}/c/${slug}`} title={campaign.title} t={t.public} />
+          </div>
+        )}
       </header>
 
       <div className="grid gap-5 md:grid-cols-2">

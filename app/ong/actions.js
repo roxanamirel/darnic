@@ -91,6 +91,14 @@ export async function updateCampaign(id, formData) {
   return finish(error);
 }
 
+export async function deleteCampaign(id) {
+  const { db } = await requireUser();
+  const { error } = await db.from("campaigns").delete().eq("id", id);
+  if (error) return finish(error);
+  revalidatePath("/ong", "layout");
+  redirect("/ong");
+}
+
 export async function setCampaignStatus(id, status) {
   const { db } = await requireUser();
   const { error } = await db.from("campaigns").update({ status }).eq("id", id);
