@@ -104,6 +104,7 @@ const en = {
     copyLink: "Copy link",
     playMusic: "Christmas music",
     stopMusic: "Stop music",
+    musicCredit: "Music:",
     copied: "Copied ✓",
     preview: "Preview: only you can see this page. It goes public once the campaign is published and the organisation is verified.",
   },

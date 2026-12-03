@@ -25,7 +25,6 @@ export default async function PublicCampaignPage({ params }) {
 
   return (
     <div className="grid gap-10 pt-12" data-campaign-theme={theme}>
-      {theme === "christmas" && <CarolButton t={t.public} />}
       {campaign.preview && <p className="card border-brand bg-brand-soft/40 text-sm">{t.public.preview}</p>}
       <header className="grid max-w-3xl gap-5">
         <p className="reveal text-sm font-medium text-muted">
@@ -95,6 +94,7 @@ export default async function PublicCampaignPage({ params }) {
           </article>
         ))}
       </div>
+      {theme === "christmas" && <CarolButton t={t.public} />}
     </div>
   );
 }

@@ -104,6 +104,7 @@ const ro = {
     copyLink: "Copiază linkul",
     playMusic: "Muzică de Crăciun",
     stopMusic: "Oprește muzica",
+    musicCredit: "Muzică:",
     copied: "Copiat ✓",
     preview: "Previzualizare: doar tu vezi această pagină. Devine publică după ce campania e publicată și organizația e verificată.",
   },
