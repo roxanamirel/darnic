@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { takeNeed } from "@/app/actions";
+import CarolButton from "@/components/CarolButton";
 import Form from "@/components/Form";
 import Progress from "@/components/Progress";
 import ShareButtons from "@/components/ShareButtons";
@@ -24,6 +25,7 @@ export default async function PublicCampaignPage({ params }) {
 
   return (
     <div className="grid gap-10 pt-12" data-campaign-theme={theme}>
+      {theme === "christmas" && <CarolButton t={t.public} />}
       {campaign.preview && <p className="card border-brand bg-brand-soft/40 text-sm">{t.public.preview}</p>}
       <header className="grid max-w-3xl gap-5">
         <p className="reveal text-sm font-medium text-muted">

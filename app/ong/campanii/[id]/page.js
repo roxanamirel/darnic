@@ -10,9 +10,11 @@ import {
   releaseNeed,
   setCampaignStatus,
   updateCampaign,
+  updateNeed,
 } from "@/app/ong/actions";
 import CampaignFields from "@/components/CampaignFields";
 import Form from "@/components/Form";
+import NeedFields from "@/components/NeedFields";
 import Progress from "@/components/Progress";
 import ShareButtons from "@/components/ShareButtons";
 import { getT, needLabel } from "@/lib/i18n";
@@ -89,11 +91,16 @@ export default async function CampaignPage({ params }) {
           <ul className="grid gap-1 text-sm">
             {!b.needs.length && <li className="text-muted">{t.dashboard.noNeeds}</li>}
             {b.needs.map((n) => (
-              <li key={n.id} className="flex items-center justify-between gap-2 border-t border-line py-2">
+              <li key={n.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-line py-2">
                 <span>
                   <span className="text-muted">{t.categories[n.category]}:</span> {needLabel(n, t)}
                 </span>
                 <span className="flex items-center gap-2">
+                  {n.status === "open" && (
+                    <label htmlFor={`edit-${n.id}`} className="cursor-pointer text-xs hover:underline">
+                      {t.dashboard.editNeed}
+                    </label>
+                  )}
                   <span className={`badge badge-${n.status}`}>{t.needStatus[n.status]}</span>
                   {n.status === "taken" && (
                     <form action={releaseNeed.bind(null, n.id)}>
@@ -109,26 +116,23 @@ export default async function CampaignPage({ params }) {
                     <button className="text-xs text-muted hover:text-brand">{t.dashboard.remove}</button>
                   </form>
                 </span>
+                {n.status === "open" && (
+                  <>
+                    <input type="checkbox" id={`edit-${n.id}`} className="peer hidden" />
+                    <div className="hidden w-full peer-checked:block">
+                      <Form action={updateNeed.bind(null, n.id)} className="grid gap-2 sm:grid-cols-6">
+                        <NeedFields t={t} need={n} />
+                        <button className="btn-ghost justify-center">{t.dashboard.save}</button>
+                      </Form>
+                    </div>
+                  </>
+                )}
               </li>
             ))}
           </ul>
 
           <Form action={addNeed.bind(null, b.id)} className="grid gap-2 sm:grid-cols-6">
-            <select name="category" required className="input sm:col-span-2" aria-label={t.dashboard.category}>
-              {Object.entries(t.categories).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-            <input name="item" required placeholder={t.dashboard.itemHint} className="input sm:col-span-4" />
-            <select name="age_group" className="input sized sm:col-span-2" aria-label={t.dashboard.ageGroup}>
-              <option value="">{t.dashboard.ageGroup}: —</option>
-              <option value="child">{t.ageGroups.child}</option>
-              <option value="adult">{t.ageGroups.adult}</option>
-            </select>
-            <input name="size" placeholder={t.dashboard.sizeLabel} className="input sized sm:col-span-2" />
-            <input name="quantity" type="number" min="1" defaultValue="1" aria-label={t.dashboard.quantity} className="input" />
+            <NeedFields t={t} />
             <button className="btn-ghost justify-center">+ {t.dashboard.addNeed}</button>
           </Form>
         </article>

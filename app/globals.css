@@ -28,6 +28,7 @@
   --taken-ink: #7a5110;
   --logo-left: #f0997b;
   --logo-meet: #712b13;
+  --snow: rgb(140 172 204 / 0.55);
   interpolate-size: allow-keywords;
 }
 
@@ -48,6 +49,7 @@
     --taken-ink: #f1cf8f;
     --logo-left: #8f3a28;
     --logo-meet: #fbd3c4;
+    --snow: rgb(255 255 255 / 0.55);
   }
 }
 :root[data-theme="dark"] {
@@ -65,6 +67,7 @@
   --taken-ink: #f1cf8f;
   --logo-left: #8f3a28;
   --logo-meet: #fbd3c4;
+    --snow: rgb(255 255 255 / 0.55);
 }
 
 body {
@@ -263,6 +266,15 @@ body:has([data-campaign-theme="christmas"]) {
     radial-gradient(circle, rgb(255 255 255 / 0.5) 1px, transparent 1.5px) 40px 30px / 60px 60px;
   animation: snow 12s linear infinite;
 }
+[data-campaign-theme="christmas"]::before {
+  content: "";
+  @apply pointer-events-none fixed inset-0 z-50;
+  background:
+    radial-gradient(circle, var(--snow) 2px, transparent 2.5px) 0 0 / 140px 140px,
+    radial-gradient(circle, var(--snow) 1.5px, transparent 2px) 50px 70px / 90px 90px,
+    radial-gradient(circle, var(--snow) 3px, transparent 3.5px) 100px 20px / 230px 230px;
+  animation: snow-page 14s linear infinite;
+}
 [data-campaign-theme="christmas"] .progress > span {
   background: repeating-linear-gradient(-45deg, #f2c14e 0 8px, #e0a630 8px 16px);
 }
@@ -280,6 +292,9 @@ body:has([data-campaign-theme="christmas"]) {
 }
 @keyframes twinkle {
   50% { filter: brightness(1.35) saturate(1.2); }
+}
+@keyframes snow-page {
+  to { background-position: 0 280px, 50px 250px, 100px 480px; }
 }
 @keyframes snow {
   to { background-position: 0 90px, 40px 90px; }

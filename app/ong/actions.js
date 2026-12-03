@@ -119,12 +119,26 @@ export async function deleteBeneficiary(id) {
   return finish(error);
 }
 
+function readNeed(formData) {
+  const need = read(formData, ["category", "item", "age_group", "size", "quantity"]);
+  if (!["clothes", "shoes"].includes(need.category)) return { ...need, age_group: null, size: null };
+  return need.age_group && need.size ? need : null;
+}
+
 export async function addNeed(beneficiaryId, formData) {
   const { db } = await requireUser();
-  const need = read(formData, ["category", "item", "age_group", "size", "quantity"]);
-  if (!["clothes", "shoes"].includes(need.category)) Object.assign(need, { age_group: null, size: null });
-  else if (!(need.age_group && need.size)) return { error: (await getT()).errors.sizeRequired };
+  const need = readNeed(formData);
+  if (!need) return { error: (await getT()).errors.sizeRequired };
   const { error } = await db.from("needs").insert({ beneficiary_id: beneficiaryId, ...need });
+  return finish(error);
+}
+
+// Only open needs: a donor who took one is buying what it said.
+export async function updateNeed(id, formData) {
+  const { db } = await requireUser();
+  const need = readNeed(formData);
+  if (!need) return { error: (await getT()).errors.sizeRequired };
+  const { error } = await db.from("needs").update(need).eq("id", id).eq("status", "open");
   return finish(error);
 }
 
