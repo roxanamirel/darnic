@@ -2,6 +2,7 @@ import { Fraunces, Geist } from "next/font/google";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { setLang } from "@/app/actions";
+import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import { getT } from "@/lib/i18n";
 import "./globals.css";
@@ -32,7 +33,7 @@ export default async function RootLayout({ children }) {
         <header className="sticky top-0 z-10 border-b border-line/60 bg-bg/80 backdrop-blur-md">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
             <Link href="/" className="flex items-center gap-2 font-display text-2xl font-semibold tracking-tight">
-              <span className="blob size-6 bg-brand" aria-hidden="true" />
+              <Logo className="h-7 w-10" />
               Darnic
             </Link>
             <nav className="flex items-center gap-2">

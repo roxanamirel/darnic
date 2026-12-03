@@ -26,6 +26,8 @@
   --open-ink: #2f5d3a;
   --taken-bg: #f8e9cc;
   --taken-ink: #7a5110;
+  --logo-left: #f0997b;
+  --logo-meet: #712b13;
   interpolate-size: allow-keywords;
 }
 
@@ -44,6 +46,8 @@
     --open-ink: #a8d5b2;
     --taken-bg: #43341a;
     --taken-ink: #f1cf8f;
+    --logo-left: #8f3a28;
+    --logo-meet: #fbd3c4;
   }
 }
 :root[data-theme="dark"] {
@@ -59,6 +63,8 @@
   --open-ink: #a8d5b2;
   --taken-bg: #43341a;
   --taken-ink: #f1cf8f;
+  --logo-left: #8f3a28;
+  --logo-meet: #fbd3c4;
 }
 
 body {
@@ -222,4 +228,59 @@ summary {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Christmas campaign theme: a pine banner with lights and snow, candy-cane cards. Decorations are pseudo-elements, so screen readers skip them. */
+body:has([data-campaign-theme="christmas"]) {
+  background-image: radial-gradient(var(--line) 1.2px, transparent 1.6px);
+  background-size: 28px 28px;
+}
+[data-campaign-theme="christmas"] > header {
+  --ink: #fbf4e6;
+  --muted: #d3e3d8;
+  --line: rgb(255 255 255 / 0.2);
+  --brand: #f2c14e;
+  @apply relative max-w-none overflow-hidden rounded-3xl px-6 pt-14 pb-10 text-ink sm:px-12;
+  background: radial-gradient(circle at 85% 15%, rgb(242 193 78 / 0.28), transparent 45%), #173f2c;
+}
+[data-campaign-theme="christmas"] > header::before {
+  content: "";
+  @apply absolute inset-x-0 top-0 h-7;
+  background:
+    radial-gradient(circle at 12px 16px, #ff7a66 5px, transparent 6px),
+    radial-gradient(circle at 36px 20px, #f2c14e 5px, transparent 6px),
+    radial-gradient(circle at 60px 16px, #8fe0ae 5px, transparent 6px),
+    radial-gradient(circle at 84px 20px, #a9cbff 5px, transparent 6px),
+    linear-gradient(transparent 9px, rgb(255 255 255 / 0.25) 9px 10px, transparent 10px);
+  background-size: 96px 28px;
+  animation: twinkle 1.6s steps(2) infinite;
+}
+[data-campaign-theme="christmas"] > header::after {
+  content: "";
+  @apply pointer-events-none absolute inset-0;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.8) 1.5px, transparent 2px) 0 0 / 90px 90px,
+    radial-gradient(circle, rgb(255 255 255 / 0.5) 1px, transparent 1.5px) 40px 30px / 60px 60px;
+  animation: snow 12s linear infinite;
+}
+[data-campaign-theme="christmas"] .progress > span {
+  background: repeating-linear-gradient(-45deg, #f2c14e 0 8px, #e0a630 8px 16px);
+}
+[data-campaign-theme="christmas"] .card {
+  @apply relative overflow-hidden pt-8;
+}
+[data-campaign-theme="christmas"] .card::before {
+  content: "";
+  @apply absolute inset-x-0 top-0 h-2;
+  background: repeating-linear-gradient(-45deg, var(--brand) 0 10px, var(--surface) 10px 20px);
+}
+[data-campaign-theme="christmas"] .card h2::before {
+  content: "❄ " / "";
+  color: var(--open-ink);
+}
+@keyframes twinkle {
+  50% { filter: brightness(1.35) saturate(1.2); }
+}
+@keyframes snow {
+  to { background-position: 0 90px, 40px 90px; }
 }
