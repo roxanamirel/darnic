@@ -1,26 +1,225 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-brand-soft: var(--brand-soft);
 }
 
+:root {
+  --bg: #faf6ef;
+  --surface: #ffffff;
+  --ink: #1f1a16;
+  --muted: #6b6259;
+  --line: #e9e1d5;
+  --brand: #b4372b;
+  --on-brand: #ffffff;
+  --brand-soft: #f6ded6;
+  --open-bg: #e2efe2;
+  --open-ink: #2f5d3a;
+  --taken-bg: #f8e9cc;
+  --taken-ink: #7a5110;
+  interpolate-size: allow-keywords;
+}
+
+/* Dark grey, not black; both themes keep text contrast above 4.5:1. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --bg: #1b1815;
+    --surface: #25211d;
+    --ink: #f2ece4;
+    --muted: #a89e93;
+    --line: #3a342e;
+    --brand: #f08a6c;
+    --on-brand: #1b1815;
+    --brand-soft: #4a2a22;
+    --open-bg: #24382a;
+    --open-ink: #a8d5b2;
+    --taken-bg: #43341a;
+    --taken-ink: #f1cf8f;
   }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1815;
+  --surface: #25211d;
+  --ink: #f2ece4;
+  --muted: #a89e93;
+  --line: #3a342e;
+  --brand: #f08a6c;
+  --on-brand: #1b1815;
+  --brand-soft: #4a2a22;
+  --open-bg: #24382a;
+  --open-ink: #a8d5b2;
+  --taken-bg: #43341a;
+  --taken-ink: #f1cf8f;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-bg text-ink;
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3 {
+  @apply font-display;
+  font-variation-settings: "SOFT" 100;
+}
+
+.btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-on-brand shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 disabled:opacity-60;
+}
+.btn-ghost {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium transition hover:-translate-y-0.5 hover:border-brand active:translate-y-0;
+}
+.link {
+  @apply text-sm text-muted underline-offset-4 transition hover:text-brand hover:underline;
+}
+.input {
+  @apply min-h-11 w-full rounded-2xl border border-line bg-surface px-4 py-2 text-sm transition focus:border-brand focus:outline-none;
+}
+.label {
+  @apply grid gap-1.5 text-sm font-medium;
+}
+.hint {
+  @apply text-xs font-normal text-muted;
+}
+.card {
+  @apply rounded-3xl border border-line bg-surface p-5 shadow-[0_1px_0_var(--line),0_12px_32px_-20px_rgb(0_0_0/0.25)];
+}
+.chip {
+  @apply inline-flex min-h-10 items-center rounded-full border border-line bg-surface px-4 text-sm font-medium transition hover:-translate-y-0.5 hover:border-brand aria-[current=page]:border-brand aria-[current=page]:bg-brand aria-[current=page]:text-on-brand;
+}
+form:not(:has(option[value="clothes"]:checked, option[value="shoes"]:checked)) .sized {
+  display: none;
+}
+.badge {
+  @apply rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+}
+.badge-open {
+  background: var(--open-bg);
+  color: var(--open-ink);
+}
+.badge-taken {
+  background: var(--taken-bg);
+  color: var(--taken-ink);
+}
+.badge-shipped {
+  @apply bg-line text-muted;
+}
+.badge-received {
+  @apply bg-brand-soft text-brand;
+}
+
+/* Pending forms: Form disables its fieldset, the button shows a spinner. */
+fieldset:disabled .btn::before,
+fieldset:disabled .btn-ghost::before,
+[aria-busy="true"]::before {
+  content: "";
+  @apply size-4 animate-spin rounded-full border-2 border-current border-r-transparent;
+}
+
+/* Smooth open/close for <details> where supported. */
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.3s ease,
+    content-visibility 0.3s allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+details[open] .chevron {
+  rotate: 90deg;
+}
+.chevron {
+  @apply inline-block transition-transform;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary {
+  list-style: none;
+}
+
+/* Hero headline: words swap in place; screen readers get the plain list. */
+.rotator {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.rotator > span {
+  display: block;
+  height: 1.15em;
+  animation: rotate-words 10s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+@keyframes rotate-words {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(-100%); }
+  50%, 70% { transform: translateY(-200%); }
+  75%, 95% { transform: translateY(-300%); }
+  100% { transform: translateY(-400%); }
+}
+
+.reveal {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+.blob {
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  animation: morph 16s ease-in-out infinite alternate;
+}
+@keyframes morph {
+  to { border-radius: 63% 37% 38% 62% / 55% 61% 39% 45%; }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -2s);
+}
+@keyframes float {
+  to { translate: 0 -10px; }
+}
+
+.progress {
+  @apply h-2 overflow-hidden rounded-full bg-line;
+}
+.progress > span {
+  @apply block h-full rounded-full bg-brand;
+  animation: grow 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes grow {
+  from { width: 0; }
+}
+
+.check path {
+  stroke-dasharray: 30;
+  animation: draw 0.6s 0.2s ease-out both;
+}
+@keyframes draw {
+  from { stroke-dashoffset: 30; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
