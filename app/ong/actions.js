@@ -120,6 +120,12 @@ export async function addBeneficiary(campaignId, formData) {
   return finish(error);
 }
 
+export async function updateBeneficiary(id, formData) {
+  const { db } = await requireUser();
+  const { error } = await db.from("beneficiaries").update(read(formData, ["alias", "story"])).eq("id", id);
+  return finish(error);
+}
+
 export async function deleteBeneficiary(id) {
   const { db } = await requireUser();
   const { error } = await db.from("beneficiaries").delete().eq("id", id);

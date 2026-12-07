@@ -9,9 +9,11 @@ import {
   markReceived,
   releaseNeed,
   setCampaignStatus,
+  updateBeneficiary,
   updateCampaign,
   updateNeed,
 } from "@/app/ong/actions";
+import BeneficiaryFields from "@/components/BeneficiaryFields";
 import CampaignFields from "@/components/CampaignFields";
 import Form from "@/components/Form";
 import NeedFields from "@/components/NeedFields";
@@ -84,9 +86,21 @@ export default async function CampaignPage({ params }) {
               <h3 className="text-xl font-semibold">{b.alias}</h3>
               {b.story && <p className="text-sm text-muted">{b.story}</p>}
             </div>
-            <form action={deleteBeneficiary.bind(null, b.id)}>
-              <button className="text-xs text-muted hover:text-brand">{t.dashboard.remove}</button>
-            </form>
+            <span className="flex items-start gap-2">
+              <label htmlFor={`edit-${b.id}`} className="cursor-pointer text-xs hover:underline">
+                {t.dashboard.editNeed}
+              </label>
+              <form action={deleteBeneficiary.bind(null, b.id)}>
+                <button className="text-xs text-muted hover:text-brand">{t.dashboard.remove}</button>
+              </form>
+            </span>
+          </div>
+          <input type="checkbox" id={`edit-${b.id}`} className="peer hidden" />
+          <div className="hidden peer-checked:block">
+            <Form action={updateBeneficiary.bind(null, b.id)} closes={`edit-${b.id}`}>
+              <BeneficiaryFields t={t} beneficiary={b} />
+              <button className="btn-ghost justify-self-start">{t.dashboard.save}</button>
+            </Form>
           </div>
 
           <ul className="grid gap-1 text-sm">
@@ -141,15 +155,7 @@ export default async function CampaignPage({ params }) {
 
       <Form action={addBeneficiary.bind(null, campaign.id)} className="card grid gap-3">
         <h3 className="text-xl font-semibold">{t.dashboard.addBeneficiary}</h3>
-        <label className="label">
-          {t.dashboard.alias}
-          <span className="hint">{t.dashboard.aliasHint}</span>
-          <input name="alias" required className="input" />
-        </label>
-        <label className="label">
-          {t.dashboard.story}
-          <textarea name="story" rows={3} className="input" />
-        </label>
+        <BeneficiaryFields t={t} />
         <button className="btn justify-self-start">{t.dashboard.addBeneficiary}</button>
       </Form>
 

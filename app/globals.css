@@ -239,6 +239,7 @@ summary {
   --muted: var(--banner-muted);
   --line: var(--banner-line);
   --brand: var(--banner-accent);
+  --surface: color-mix(in srgb, var(--banner-ink) 12%, transparent);
   @apply relative max-w-none overflow-hidden rounded-3xl px-6 pt-14 pb-10 text-ink sm:px-12;
   background: var(--banner-bg);
 }
