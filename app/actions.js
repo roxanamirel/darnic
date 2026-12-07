@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { notifyOrg } from "@/lib/email";
 import { getT } from "@/lib/i18n";
-import { adminDb } from "@/lib/supabase";
+import { adminDb, userDb } from "@/lib/supabase";
 import { hashIp, hashToken, newToken } from "@/lib/token";
 
 const NEED_WITH_CAMPAIGN = "id, item, beneficiaries(alias, campaigns(id, slug, title, organizations(email)))";
@@ -15,6 +15,31 @@ const NEED_WITH_CAMPAIGN = "id, item, beneficiaries(alias, campaigns(id, slug, t
 export async function setLang(lang) {
   (await cookies()).set("lang", lang, { path: "/", maxAge: 60 * 60 * 24 * 365 });
   revalidatePath("/", "layout");
+}
+
+const VIEW_SOURCES = ["whatsapp", "facebook", "messenger", "google"];
+
+export async function recordView(slug, source) {
+  if ((await checkBotId()).isBot) return;
+  const db = adminDb();
+  const [{ data: campaign }, { data: auth }, h] = await Promise.all([
+    db.from("public_campaigns").select("id, org_id").eq("slug", slug).maybeSingle(),
+    (await userDb()).auth.getClaims(),
+    headers(),
+  ]);
+  if (!campaign || auth?.claims?.sub === campaign.org_id) return;
+
+  const day = new Date().toISOString().slice(0, 10);
+  const ip = h.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  await db.from("campaign_views").upsert(
+    {
+      campaign_id: campaign.id,
+      day,
+      visitor: hashIp(`${day}|${ip}|${h.get("user-agent")}`),
+      source: VIEW_SOURCES.includes(source) ? source : "other",
+    },
+    { ignoreDuplicates: true },
+  );
 }
 
 const MAX_OPEN_TAKES_PER_IP = 3;

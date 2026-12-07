@@ -23,18 +23,34 @@ import { getT, needLabel } from "@/lib/i18n";
 import { countCovered } from "@/lib/needs";
 import { requireUser } from "@/lib/supabase";
 
+const VIEW_SOURCES = ["whatsapp", "facebook", "messenger", "google", "other"];
+
+async function countViews(db, campaignId) {
+  const views = () => db.from("campaign_views").select("*", { count: "exact", head: true }).eq("campaign_id", campaignId);
+  const weekAgo = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10);
+  const [week, ...bySource] = await Promise.all([
+    views().gte("day", weekAgo),
+    ...VIEW_SOURCES.map((s) => views().eq("source", s)),
+  ]);
+  const sources = VIEW_SOURCES.map((s, i) => [s, bySource[i].count ?? 0]).filter(([, n]) => n);
+  return { week: week.count ?? 0, total: sources.reduce((sum, [, n]) => sum + n, 0), sources };
+}
+
 const NEXT_STATUS = { draft: ["published", "publish"], published: ["closed", "close"], closed: ["published", "reopen"] };
 
 export default async function CampaignPage({ params }) {
   const [{ id }, { db }, t] = await Promise.all([params, requireUser(), getT()]);
-  const { data: campaign } = await db
+  const [{ data: campaign }, views] = await Promise.all([
+    db
     .from("campaigns")
     .select("id, slug, title, description, shipping_address, status, theme, beneficiaries(id, alias, story, needs(id, category, item, age_group, size, quantity, status))")
     .eq("id", id)
     .order("created_at", { referencedTable: "beneficiaries" })
     .order("created_at", { referencedTable: "beneficiaries.needs" })
     .order("id", { referencedTable: "beneficiaries.needs" })
-    .maybeSingle();
+    .maybeSingle(),
+    countViews(db, id),
+  ]);
   if (!campaign) notFound();
 
   const { done, total } = countCovered(campaign.beneficiaries);
@@ -76,6 +92,20 @@ export default async function CampaignPage({ params }) {
 
       {campaign.status === "published" && (
         <ShareButtons url={`${process.env.NEXT_PUBLIC_SITE_URL}/c/${campaign.slug}`} title={campaign.title} t={t.public} />
+      )}
+
+      {campaign.status !== "draft" && (
+        <div className="card grid gap-2">
+          <h2 className="text-xl font-semibold">{t.dashboard.views.title}</h2>
+          <p>
+            <strong className="text-2xl">{views.total}</strong> {t.dashboard.views.total} · {views.week}{" "}
+            {t.dashboard.views.week}
+          </p>
+          {!!views.sources.length && (
+            <p className="text-sm">{views.sources.map(([s, n]) => `${t.dashboard.views.sources[s]} ${n}`).join(" · ")}</p>
+          )}
+          <p className="text-xs text-muted">{t.dashboard.views.hint}</p>
+        </div>
       )}
 
       <h2 className="text-2xl font-semibold">{t.dashboard.beneficiaries}</h2>

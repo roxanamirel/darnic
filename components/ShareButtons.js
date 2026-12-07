@@ -16,7 +16,8 @@ export default function ShareButtons({ url, title, t }) {
     () => matchMedia("(pointer: coarse)").matches,
     () => false,
   );
-  const text = `${title} ${url}`;
+  const tagged = (s) => encodeURIComponent(`${url}?s=${s}`);
+  const text = (s) => encodeURIComponent(`${title} ${url}?s=${s}`);
 
   return (
     <div className="flex flex-wrap gap-2">
@@ -25,11 +26,11 @@ export default function ShareButtons({ url, title, t }) {
           {t.share}
         </button>
       )}
-      <a href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener" className="btn-ghost">
+      <a href={`https://wa.me/?text=${text("wa")}`} target="_blank" rel="noopener" className="btn-ghost">
         WhatsApp
       </a>
       <a
-        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
+        href={`https://www.facebook.com/sharer/sharer.php?u=${tagged("fb")}`}
         target="_blank"
         rel="noopener"
         className="btn-ghost"
@@ -37,7 +38,7 @@ export default function ShareButtons({ url, title, t }) {
         Facebook
       </a>
       {isPhone && (
-        <a href={`fb-messenger://share/?link=${encodeURIComponent(url)}`} className="btn-ghost">
+        <a href={`fb-messenger://share/?link=${tagged("ms")}`} className="btn-ghost">
           Messenger
         </a>
       )}

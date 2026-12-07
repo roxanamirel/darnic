@@ -59,6 +59,13 @@ const ro = {
     consent: "Salvând, accepți:",
   },
   dashboard: {
+    views: {
+      title: "Vizitatori",
+      total: "în total",
+      week: "în ultimele 7 zile",
+      sources: { whatsapp: "WhatsApp", facebook: "Facebook", messenger: "Messenger", google: "Google", other: "Link direct / altele" },
+      hint: "Fiecare vizitator se numără o dată pe zi, fără să aflăm cine este. Vizitele tale nu se numără.",
+    },
     campaigns: "Campaniile tale",
     editOrg: "Datele organizației",
     newCampaign: "Campanie nouă",
@@ -134,7 +141,7 @@ const ro = {
         sections: [
           ["Pe scurt", "Darnic colectează cât mai puține date. Donatorii nu au cont și nu ne dau niciun fel de date personale."],
           ["Operator", "Operatorul datelor este Roxana Mirel, persoană fizică, care administrează Darnic. Ne poți scrie la adresa de contact de la finalul paginii."],
-          ["Donatori", "Nu stocăm nume, e-mail, telefon sau adresă. Când preiei o nevoie primești un link privat; noi păstrăm doar o amprentă criptografică (hash) a lui. Ca să limităm abuzurile, cât timp nevoia e preluată păstrăm și o amprentă criptată a adresei IP, ștearsă la expediere sau renunțare. Cookie-urile sunt strict funcționale: limba și tema aleasă."],
+          ["Donatori", "Nu stocăm nume, e-mail, telefon sau adresă. Când preiei o nevoie primești un link privat; noi păstrăm doar o amprentă criptografică (hash) a lui. Ca să limităm abuzurile, cât timp nevoia e preluată păstrăm și o amprentă criptată a adresei IP, ștearsă la expediere sau renunțare. Pentru statistica de vizitatori a ONG-ului păstrăm, pentru fiecare zi, o amprentă criptată a IP-ului și a browserului, care nu poate fi legată între zile, și sursa vizitei (de ex. WhatsApp). Cookie-urile sunt strict funcționale: limba și tema aleasă."],
           ["ONG-uri", "Stocăm adresa de e-mail a contului Google, datele de identificare publice ale organizației (denumire, CIF, nr. registru, sediu), e-mailul pentru notificări și, opțional, un telefon. Le folosim pentru verificarea ONG-ului, afișarea numelui pe campanii și trimiterea notificărilor. Temei: executarea serviciului (art. 6 alin. 1 lit. b GDPR)."],
           ["Beneficiari", "ONG-urile descriu cazurile fără nume complete, adrese sau fotografii ale beneficiarilor. Adresa de livrare afișată este a ONG-ului."],
           ["Furnizori", "Supabase (bază de date, UE – Frankfurt), Vercel (găzduire și protecție anti-bot), Google (autentificare și e-mail), ANAF (verificarea CIF, sursă publică)."],

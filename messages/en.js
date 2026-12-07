@@ -59,6 +59,13 @@ const en = {
     consent: "By saving, you accept:",
   },
   dashboard: {
+    views: {
+      title: "Visitors",
+      total: "in total",
+      week: "in the last 7 days",
+      sources: { whatsapp: "WhatsApp", facebook: "Facebook", messenger: "Messenger", google: "Google", other: "Direct link / other" },
+      hint: "Each visitor counts once a day, without us knowing who they are. Your own visits don't count.",
+    },
     campaigns: "Your campaigns",
     editOrg: "Organization details",
     newCampaign: "New campaign",
@@ -134,7 +141,7 @@ const en = {
         sections: [
           ["In short", "Darnic collects as little data as possible. Donors have no account and give us no personal data."],
           ["Controller", "The data controller is Roxana Mirel, a private individual who runs Darnic. You can reach us at the contact address at the end of this page."],
-          ["Donors", "We store no name, email, phone or address. When you take a need you get a private link; we keep only a cryptographic fingerprint (hash) of it. To limit abuse, while a need is taken we also keep a keyed fingerprint of your IP address, deleted when you ship or give up. Cookies are strictly functional: your language and theme."],
+          ["Donors", "We store no name, email, phone or address. When you take a need you get a private link; we keep only a cryptographic fingerprint (hash) of it. To limit abuse, while a need is taken we also keep a keyed fingerprint of your IP address, deleted when you ship or give up. For the NGO's visitor stats we keep, per day, a keyed fingerprint of your IP and browser that can't be linked across days, plus where the visit came from (e.g. WhatsApp). Cookies are strictly functional: your language and theme."],
           ["NGOs", "We store the Google account email, the organisation's public identification details (name, CIF, registry number, registered office), the notification email and, optionally, a phone number. We use them to verify the NGO, show its name on campaigns and send notifications. Legal basis: providing the service (GDPR Art. 6(1)(b))."],
           ["Beneficiaries", "NGOs describe cases without full names, addresses or photos of beneficiaries. The shipping address shown is the NGO's."],
           ["Providers", "Supabase (database, EU – Frankfurt), Vercel (hosting and bot protection), Google (login and email), ANAF (CIF check, public source)."],

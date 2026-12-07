@@ -4,6 +4,7 @@ import CarolButton from "@/components/CarolButton";
 import Form from "@/components/Form";
 import Progress from "@/components/Progress";
 import ShareButtons from "@/components/ShareButtons";
+import ViewTracker from "@/components/ViewTracker";
 import { getOwnCampaign, getPublicCampaign } from "@/lib/campaigns";
 import { getT, needLabel } from "@/lib/i18n";
 
@@ -94,6 +95,7 @@ export default async function PublicCampaignPage({ params }) {
         ))}
       </div>
       {theme === "christmas" && <CarolButton t={t.public} />}
+      {!campaign.preview && <ViewTracker slug={slug} />}
     </div>
   );
 }
