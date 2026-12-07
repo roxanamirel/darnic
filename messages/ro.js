@@ -34,6 +34,7 @@ const ro = {
     hygiene: "Igienă",
     food: "Alimente",
     toys: "Jucării",
+    gift: "Cadou complet",
     other: "Altele",
   },
   ageGroups: { child: "copii", adult: "adulți" },

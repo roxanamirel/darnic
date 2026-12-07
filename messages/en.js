@@ -34,6 +34,7 @@ const en = {
     hygiene: "Hygiene",
     food: "Food",
     toys: "Toys",
+    gift: "Complete gift",
     other: "Other",
   },
   ageGroups: { child: "kids", adult: "adults" },
