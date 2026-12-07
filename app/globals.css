@@ -370,6 +370,42 @@ body:has([data-campaign-theme="christmas"], [data-campaign-theme="winter"]) {
   --icon-color: #5b9bd5;
 }
 
+/* Care: a cream and blush banner, rose-gold details and a light italic title. */
+[data-campaign-theme="care"] {
+  --banner-bg: radial-gradient(circle at 85% 10%, rgb(230 195 168 / 0.45), transparent 50%), linear-gradient(160deg, #fffaf3, #f7e3d8);
+  --banner-ink: #3d2b22;
+  --banner-muted: #7a5f52;
+  --banner-line: rgb(192 138 104 / 0.3);
+  --banner-accent: #a8694a;
+  --banner-top-height: 3px;
+  --banner-top: linear-gradient(90deg, transparent, #c08a68 20% 80%, transparent);
+  --progress: linear-gradient(90deg, #c08a68, #e6c3a8);
+  --stripe: linear-gradient(90deg, #c08a68, #e6c3a8);
+  --icon: "♡ ";
+  --icon-color: #c08a68;
+  --brand: #a8694a;
+  --brand-soft: #f6e6dc;
+}
+:root[data-theme="dark"] [data-campaign-theme="care"] {
+  --brand: #e0ae8c;
+  --brand-soft: #4a342a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-campaign-theme="care"] {
+    --brand: #e0ae8c;
+    --brand-soft: #4a342a;
+  }
+}
+[data-campaign-theme="care"] :is(header h1, .card h2) {
+  @apply font-light italic;
+}
+[data-campaign-theme="care"] .card {
+  @apply pt-7;
+}
+[data-campaign-theme="care"] .card::before {
+  @apply h-[3px];
+}
+
 @keyframes twinkle {
   50% { filter: brightness(1.35) saturate(1.2); }
 }

@@ -39,7 +39,7 @@ const ro = {
   },
   ageGroups: { child: "copii", adult: "adulți" },
   needStatus: { open: "Disponibilă", taken: "Preluată", shipped: "Expediată", received: "Primită" },
-  themes: { plain: "Simplu", christmas: "Crăciun", winter: "Iarnă", easter: "Paște", school: "Început de școală" },
+  themes: { plain: "Simplu", christmas: "Crăciun", winter: "Iarnă", easter: "Paște", school: "Început de școală", care: "Grijă" },
   campaignStatus: { draft: "Ciornă", published: "Publicată", closed: "Închisă" },
   size: "mărimea",
   pieces: "buc.",

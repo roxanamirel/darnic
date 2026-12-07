@@ -39,7 +39,7 @@ const en = {
   },
   ageGroups: { child: "kids", adult: "adults" },
   needStatus: { open: "Available", taken: "Taken", shipped: "Shipped", received: "Received" },
-  themes: { plain: "Simple", christmas: "Christmas", winter: "Winter", easter: "Easter", school: "Back to school" },
+  themes: { plain: "Simple", christmas: "Christmas", winter: "Winter", easter: "Easter", school: "Back to school", care: "Care" },
   campaignStatus: { draft: "Draft", published: "Published", closed: "Closed" },
   size: "size",
   pieces: "pcs",
