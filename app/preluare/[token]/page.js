@@ -15,7 +15,7 @@ export default async function TakenNeedPage({ params }) {
   const { data: need } = await adminDb()
     .from("needs")
     .select(
-      "category, item, age_group, size, quantity, status, beneficiaries(alias, campaigns(slug, title, shipping_address, organizations(name, city)))",
+      "category, item, age_group, size, condition, quantity, status, beneficiaries(alias, campaigns(slug, title, shipping_address, organizations(name, city)))",
     )
     .eq("token_hash", hashToken(token))
     .maybeSingle();

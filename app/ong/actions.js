@@ -133,7 +133,7 @@ export async function deleteBeneficiary(id) {
 }
 
 function readNeed(formData) {
-  const need = read(formData, ["category", "item", "age_group", "size", "quantity"]);
+  const need = read(formData, ["category", "item", "age_group", "size", "condition", "quantity"]);
   if (!["clothes", "shoes"].includes(need.category)) return { ...need, age_group: null, size: null };
   return need.age_group && need.size ? need : null;
 }

@@ -37,6 +37,18 @@ export default function NeedFields({ t, need = {} }) {
         placeholder={t.dashboard.sizeLabel}
         className="input sized sm:col-span-2"
       />
+      <select
+        name="condition"
+        defaultValue={need.condition ?? "new"}
+        className="input sm:col-span-2"
+        aria-label={t.dashboard.condition}
+      >
+        {Object.entries(t.conditions).map(([value, label]) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
+      </select>
       <input
         name="quantity"
         type="number"

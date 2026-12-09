@@ -43,7 +43,7 @@ export default async function CampaignPage({ params }) {
   const [{ data: campaign }, views] = await Promise.all([
     db
     .from("campaigns")
-    .select("id, slug, title, description, shipping_address, status, theme, beneficiaries(id, alias, story, needs(id, category, item, age_group, size, quantity, status))")
+    .select("id, slug, title, description, shipping_address, status, theme, beneficiaries(id, alias, story, needs(id, category, item, age_group, size, condition, quantity, status))")
     .eq("id", id)
     .order("created_at", { referencedTable: "beneficiaries" })
     .order("created_at", { referencedTable: "beneficiaries.needs" })

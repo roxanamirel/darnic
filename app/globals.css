@@ -406,6 +406,48 @@ body:has([data-campaign-theme="christmas"], [data-campaign-theme="winter"]) {
   @apply h-[3px];
 }
 
+/* Renovation: a blueprint banner with a measuring-tape band. */
+[data-campaign-theme="renovation"] {
+  --tape:
+    linear-gradient(90deg, rgb(58 47 18 / 0.8) 0 1.5px, transparent 1.5px) 0 0 / 48px 70% repeat-x,
+    linear-gradient(90deg, rgb(58 47 18 / 0.55) 0 1px, transparent 1px) 0 0 / 8px 40% repeat-x,
+    #f5c542;
+  --banner-bg: radial-gradient(circle at 85% 10%, rgb(255 255 255 / 0.12), transparent 45%), linear-gradient(160deg, #1f4e79, #2a6496);
+  --banner-ink: #f2f6fb;
+  --banner-muted: #c4d4e6;
+  --banner-line: rgb(255 255 255 / 0.2);
+  --banner-accent: #f5c542;
+  --banner-top-height: 0.9rem;
+  --banner-top: var(--tape);
+  --banner-overlay:
+    linear-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.1) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px;
+  --progress: #f5c542;
+  --stripe: var(--tape);
+  --icon: "🔨";
+}
+[data-campaign-theme="renovation"] > header::before {
+  animation: tape 4s linear infinite;
+}
+[data-campaign-theme="renovation"] .card::before {
+  @apply h-3;
+}
+[data-campaign-theme="renovation"] .card h2::before {
+  @apply mr-2 inline-block origin-bottom-left;
+  animation: hammer 1.6s ease-in-out infinite;
+}
+
+@keyframes tape {
+  to { background-position: 48px 0, 48px 0, 0 0; }
+}
+@keyframes hammer {
+  0%, 100% { transform: rotate(0); }
+  45% { transform: rotate(-35deg); }
+  60% { transform: rotate(12deg); }
+  70% { transform: rotate(0); }
+}
 @keyframes twinkle {
   50% { filter: brightness(1.35) saturate(1.2); }
 }
