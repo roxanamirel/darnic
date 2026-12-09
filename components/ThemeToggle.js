@@ -1,6 +1,6 @@
 "use client";
 
-// No cookie = follow the OS; the toggle stores an explicit choice.
+// No cookie = dark; the toggle stores an explicit choice.
 export default function ThemeToggle({ label }) {
   function toggle() {
     const root = document.documentElement;

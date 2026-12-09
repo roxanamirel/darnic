@@ -376,14 +376,14 @@ body:has([data-campaign-theme="christmas"], [data-campaign-theme="winter"]) {
   --banner-ink: #3d2b22;
   --banner-muted: #7a5f52;
   --banner-line: rgb(192 138 104 / 0.3);
-  --banner-accent: #a8694a;
+  --banner-accent: #8f5539;
   --banner-top-height: 3px;
   --banner-top: linear-gradient(90deg, transparent, #c08a68 20% 80%, transparent);
   --progress: linear-gradient(90deg, #c08a68, #e6c3a8);
   --stripe: linear-gradient(90deg, #c08a68, #e6c3a8);
   --icon: "♡ ";
   --icon-color: #c08a68;
-  --brand: #a8694a;
+  --brand: #995c3f;
   --brand-soft: #f6e6dc;
 }
 :root[data-theme="dark"] [data-campaign-theme="care"] {
@@ -406,36 +406,99 @@ body:has([data-campaign-theme="christmas"], [data-campaign-theme="winter"]) {
   @apply h-[3px];
 }
 
-/* Renovation: a blueprint banner with a measuring-tape band. */
+/* Renovation: a blueprint page, a measuring-tape band and a floor plan that draws itself. */
+:root:has([data-campaign-theme="renovation"]) {
+  --bg: #f2f5f8;
+  --surface: #ffffff;
+  --line: #d6dfe9;
+  --brand: #1f5f99;
+  --brand-soft: #e2edf7;
+  --logo-right: #b4372b;
+}
+:root[data-theme="dark"]:has([data-campaign-theme="renovation"]) {
+  --bg: #0f1720;
+  --surface: #16212d;
+  --line: #2a3847;
+  --brand: #f5c542;
+  --on-brand: #0f1720;
+  --brand-soft: #2a3442;
+  --logo-right: #f08a6c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has([data-campaign-theme="renovation"]) {
+    --bg: #0f1720;
+    --surface: #16212d;
+    --line: #2a3847;
+    --brand: #f5c542;
+    --on-brand: #0f1720;
+    --brand-soft: #2a3442;
+    --logo-right: #f08a6c;
+  }
+}
+body:has([data-campaign-theme="renovation"]) {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
 [data-campaign-theme="renovation"] {
   --tape:
     linear-gradient(90deg, rgb(58 47 18 / 0.8) 0 1.5px, transparent 1.5px) 0 0 / 48px 70% repeat-x,
     linear-gradient(90deg, rgb(58 47 18 / 0.55) 0 1px, transparent 1px) 0 0 / 8px 40% repeat-x,
     #f5c542;
-  --banner-bg: radial-gradient(circle at 85% 10%, rgb(255 255 255 / 0.12), transparent 45%), linear-gradient(160deg, #1f4e79, #2a6496);
+  --grid:
+    linear-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.1) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px;
+  --plan: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'><style>.d{stroke-dasharray:1;stroke-dashoffset:1;animation:d 2.4s ease-out .3s forwards}.l{animation-delay:1.4s}@keyframes d{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.d{animation:none;stroke-dashoffset:0}}</style><g stroke-opacity='.6'><path class='d' pathLength='1' stroke-width='4' d='M170 20H20V220H300V20H220'/><path class='d' pathLength='1' stroke-width='1.5' d='M170 20V70A50 50 0 0 0 220 20'/><path class='d' pathLength='1' stroke-width='3' d='M200 220V160H300'/><path stroke-width='1.5' d='M12 80V160M28 80V160'/></g><g stroke-opacity='.45' stroke-width='1.5'><rect class='d l' pathLength='1' x='60' y='90' width='90' height='50' rx='4'/><rect class='d l' pathLength='1' x='68' y='70' width='18' height='12' rx='3'/><rect class='d l' pathLength='1' x='96' y='70' width='18' height='12' rx='3'/><rect class='d l' pathLength='1' x='124' y='70' width='18' height='12' rx='3'/><rect class='d l' pathLength='1' x='68' y='148' width='18' height='12' rx='3'/><rect class='d l' pathLength='1' x='96' y='148' width='18' height='12' rx='3'/><rect class='d l' pathLength='1' x='124' y='148' width='18' height='12' rx='3'/><rect class='d l' pathLength='1' x='252' y='36' width='32' height='84'/><path d='M252 57h32M252 78h32M252 99h32'/><circle class='d l' pathLength='1' cx='250' cy='192' r='16'/></g><g stroke-opacity='.45' stroke-width='1'><path d='M20 240H300M20 234V246M300 234V246'/></g><text x='160' y='258' fill='white' fill-opacity='.65' stroke='none' font-family='ui-monospace,monospace' font-size='11' text-anchor='middle'>6,00 m</text></svg>");
+  --banner-bg: radial-gradient(circle at 85% 10%, rgb(255 255 255 / 0.14), transparent 45%), linear-gradient(160deg, #1b4670, #2a6496);
   --banner-ink: #f2f6fb;
   --banner-muted: #c4d4e6;
   --banner-line: rgb(255 255 255 / 0.2);
   --banner-accent: #f5c542;
   --banner-top-height: 0.9rem;
   --banner-top: var(--tape);
-  --banner-overlay:
-    linear-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px) 0 0 / 120px 120px,
-    linear-gradient(90deg, rgb(255 255 255 / 0.1) 1px, transparent 1px) 0 0 / 120px 120px,
-    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px;
-  --progress: #f5c542;
+  --banner-overlay: var(--grid);
+  --progress: var(--tape);
   --stripe: var(--tape);
   --icon: "🔨";
+}
+@media (min-width: 48rem) {
+  [data-campaign-theme="renovation"] {
+    --banner-overlay: var(--plan) right 2rem center / 13rem auto no-repeat, var(--grid);
+  }
+  [data-campaign-theme="renovation"] > header {
+    @apply pr-64;
+  }
+}
+@media (min-width: 64rem) {
+  [data-campaign-theme="renovation"] {
+    --banner-overlay: var(--plan) right 3rem center / 19rem auto no-repeat, var(--grid);
+  }
+  [data-campaign-theme="renovation"] > header {
+    @apply pr-96;
+  }
 }
 [data-campaign-theme="renovation"] > header::before {
   animation: tape 4s linear infinite;
 }
+[data-campaign-theme="renovation"] > header > p:first-child,
+[data-campaign-theme="renovation"] summary .uppercase {
+  @apply font-mono tracking-widest uppercase;
+}
+[data-campaign-theme="renovation"] > header > p:first-child {
+  @apply text-xs;
+}
+[data-campaign-theme="renovation"] > header .progress,
+[data-campaign-theme="renovation"] > header .progress > span {
+  @apply h-3 rounded-sm;
+}
 [data-campaign-theme="renovation"] .card::before {
-  @apply h-3;
+  @apply h-2;
 }
 [data-campaign-theme="renovation"] .card h2::before {
-  @apply mr-2 inline-block origin-bottom-left;
+  @apply mr-2 inline-block origin-bottom-left text-[1.2em];
   animation: hammer 1.6s ease-in-out infinite;
 }
 
@@ -444,8 +507,8 @@ body:has([data-campaign-theme="christmas"], [data-campaign-theme="winter"]) {
 }
 @keyframes hammer {
   0%, 100% { transform: rotate(0); }
-  45% { transform: rotate(-35deg); }
-  60% { transform: rotate(12deg); }
+  45% { transform: rotate(-22deg); }
+  60% { transform: rotate(8deg); }
   70% { transform: rotate(0); }
 }
 @keyframes twinkle {

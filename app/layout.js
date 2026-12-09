@@ -26,7 +26,7 @@ export default async function RootLayout({ children }) {
   return (
     <html
       lang={t.lang}
-      data-theme={store.get("theme")?.value}
+      data-theme={store.get("theme")?.value ?? "dark"}
       className={`${geist.variable} ${fraunces.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col font-sans">
